@@ -2,59 +2,49 @@
 
 namespace Naif\ToggleSwitchField;
 
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Laravel\Nova\Events\ServingNova;
-use Laravel\Nova\Http\Middleware\Authenticate;
 use Laravel\Nova\Nova;
-use Illuminate\Support\Facades\Route;
-use Laravel\Nova\Http\Middleware\Authorize;
 
 class FieldServiceProvider extends ServiceProvider
 {
     /**
      * Bootstrap any application services.
-     *
-     * @return void
      */
-    public function boot()
+    public function boot(): void
     {
-
         Nova::serving(function (ServingNova $event) {
             Nova::script('toggle-switch-field', __DIR__.'/../dist/js/field.js');
             Nova::style('toggle-switch-field', __DIR__.'/../dist/css/field.css');
         });
 
-        $this->routes();
-
+        $this->app->booted(function () {
+            $this->routes();
+        });
     }
 
     /**
-     * Register the tool's routes.
-     *
-     * @return void
+     * Register the field's routes.
      */
-    protected function routes()
+    protected function routes(): void
     {
         if ($this->app->routesAreCached()) {
             return;
         }
 
+        // "nova:api" is Nova's API middleware group (config('nova.api_middleware')):
+        // the web/session stack plus Nova's Authenticate and Authorize middleware.
+        Route::middleware('nova:api')
+            ->prefix('nova-vendor/naif/toggle-switch-field')
+            ->group(__DIR__.'/../routes/api.php');
     }
 
     /**
      * Register any application services.
-     *
-     * @return void
      */
-    public function register()
+    public function register(): void
     {
-        if ($this->app->routesAreCached()) {
-            return;
-        }
-
-        Route::middleware(['nova', Authenticate::class, Authorize::class])
-            ->namespace('Naif\toggle-switch-field\Http\Controllers')
-            ->prefix('nova-vendor/naif/toggle-switch-field')
-            ->group(__DIR__.'/../routes/api.php');
+        //
     }
 }

@@ -1,10 +1,10 @@
 let mix = require('laravel-mix')
 
-require('./nova.mix')
+mix.extend('nova', new require('laravel-nova-devtool'))
 
 mix
   .setPublicPath('dist')
   .js('resources/js/field.js', 'js')
   .vue({ version: 3 })
   .css('resources/css/field.css', 'css')
-  .nova('nova-vendor/naif/toggle-switch-field')
+  .nova('naif/toggle-switch-field')

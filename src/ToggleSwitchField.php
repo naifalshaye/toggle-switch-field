@@ -13,43 +13,55 @@ class ToggleSwitchField extends Field
      */
     public $component = 'toggle-switch-field';
 
+    /**
+     * Set the switch color. Only hex color codes (#RGB / #RRGGBB) are applied;
+     * any other value falls back to the default green.
+     *
+     * @return $this
+     */
     public function color($color)
     {
-        if (isset($color)) {
-            $isColorHexCode = preg_match('/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/', $color) === 1;
-            if ($isColorHexCode) {
-                return $this->withMeta([
-                    'background-color' => $color,
-                    'color' => $color,
-                ]);
-            }
-            return $this->withMeta([
-                'background-color' => $color,
-                'color' => '#3AB95A',
-
-            ]);
+        if (! isset($color)) {
+            return $this;
         }
-    }
 
-    public function indexToggle($show)
-    {
-        return $this->withMeta([
-            'index_toggle' => $show
-        ]);
-    }
+        $isColorHexCode = is_string($color)
+            && preg_match('/^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$/', $color) === 1;
 
-    public function detailToggle($show)
-    {
         return $this->withMeta([
-            'detail_toggle' => $show
+            'background-color' => $color,
+            'color' => $isColorHexCode ? $color : '#3AB95A',
         ]);
     }
 
     /**
-     * Nova 5 no longer sets extraAttributes.readonly on read-only fields,
-     * which the toggle uses to show itself disabled.
+     * Show an interactive toggle (true) or a read-only icon (false) on the index view.
      *
-     * @return array
+     * @return $this
+     */
+    public function indexToggle($show = true)
+    {
+        return $this->withMeta([
+            'index_toggle' => (bool) $show,
+        ]);
+    }
+
+    /**
+     * Show an interactive toggle (true) or a read-only icon (false) on the detail view.
+     *
+     * @return $this
+     */
+    public function detailToggle($show = true)
+    {
+        return $this->withMeta([
+            'detail_toggle' => (bool) $show,
+        ]);
+    }
+
+    /**
+     * Nova 5 no longer sets extraAttributes.readonly on read-only fields. The
+     * components read the readonly flag, but a 2.x build of this field, which a
+     * browser may still have cached after an upgrade, only reads extraAttributes.
      */
     public function jsonSerialize(): array
     {

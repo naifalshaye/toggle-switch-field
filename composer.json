@@ -1,9 +1,9 @@
 {
     "name": "naif/toggle-switch-field",
-    "description": "A Toggle Switch Field for Nova 4.",
+    "description": "A Toggle Switch Field for Laravel Nova 5.",
     "keywords": [
         "laravel",
-        "nova4",
+        "nova",
         "nova5",
         "field",
         "fields",
@@ -27,8 +27,12 @@
         }
     ],
     "require": {
-        "php": "^7.3|^8.0",
-        "laravel/nova": "~4.0|~5.0"
+        "php": "^8.2",
+        "illuminate/support": "^12.0|^13.0",
+        "laravel/nova": "^5.0"
+    },
+    "require-dev": {
+        "laravel/nova-devtool": "^1.11"
     },
     "autoload": {
         "psr-4": {

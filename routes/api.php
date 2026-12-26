@@ -1,15 +1,16 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use \Naif\ToggleSwitchField\Http\Controllers\ToggleController;
+use Naif\ToggleSwitchField\Http\Controllers\ToggleController;
+
 /*
 |--------------------------------------------------------------------------
-| Tool API Routes
+| Field API Routes
 |--------------------------------------------------------------------------
 |
-| Here is where you may register API routes for your tool. These routes
-| are loaded by the ServiceProvider of your tool. They are protected
-| by your tool's "Authorize" middleware by default. Now, go build!
+| These routes are loaded by the FieldServiceProvider inside the "nova:api"
+| middleware group (authenticated Nova users who pass the viewNova gate).
+| The controller additionally checks the resource policy and the field.
 |
 */
 
