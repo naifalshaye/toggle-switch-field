@@ -7,7 +7,7 @@ use Laravel\Nova\Events\ServingNova;
 use Laravel\Nova\Http\Middleware\Authenticate;
 use Laravel\Nova\Nova;
 use Illuminate\Support\Facades\Route;
-use Naif\SentryChatgpt\Http\Middleware\Authorize;
+use Laravel\Nova\Http\Middleware\Authorize;
 
 class FieldServiceProvider extends ServiceProvider
 {
@@ -52,7 +52,7 @@ class FieldServiceProvider extends ServiceProvider
             return;
         }
 
-        Route::middleware(['nova'])
+        Route::middleware(['nova', Authenticate::class, Authorize::class])
             ->namespace('Naif\toggle-switch-field\Http\Controllers')
             ->prefix('nova-vendor/naif/toggle-switch-field')
             ->group(__DIR__.'/../routes/api.php');
