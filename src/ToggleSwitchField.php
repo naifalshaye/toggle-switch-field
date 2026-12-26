@@ -44,4 +44,21 @@ class ToggleSwitchField extends Field
             'detail_toggle' => $show
         ]);
     }
+
+    /**
+     * Nova 5 no longer sets extraAttributes.readonly on read-only fields,
+     * which the toggle uses to show itself disabled.
+     *
+     * @return array
+     */
+    public function jsonSerialize(): array
+    {
+        $data = parent::jsonSerialize();
+
+        if (! empty($data['readonly'])) {
+            $data['extraAttributes'] = array_merge((array) ($data['extraAttributes'] ?? []), ['readonly' => true]);
+        }
+
+        return $data;
+    }
 }
